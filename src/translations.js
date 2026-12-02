@@ -405,6 +405,7 @@ export const translations = {
         "Regional trade fair website — redesign with SEO kept intact.",
         "Corporate web presence with multilingual support.",
         "Internal web app for clients, invoices, quotes and deadlines, with AI assistants and a morning reminder.",
+        "Legal support presentation site: corporate and labour law, IP and debt collection, dark theme with gold accents.",
       ],
     },
     cta: {
@@ -886,6 +887,7 @@ export const translations = {
         "Sajt regionalnog sajma privrede — redizajn uz očuvan SEO.",
         "Korporativna web prisutnost sa višejezičnom podrškom.",
         "Interna veb aplikacija za klijente, fakture, ponude i rokove, sa AI pomoćnicima i jutarnjim podsetnikom.",
+        "Prezentacioni sajt za pravnu podršku: privredno i radno pravo, IP i naplata potraživanja, tamna tema sa zlatnim akcentima.",
       ],
     },
     cta: {

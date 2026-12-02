@@ -8,21 +8,6 @@
 // Use only real, client-approved numbers.
 export const projects = [
   {
-    slug: "coduxar",
-    img: "/coduxar.jpg",
-    title: "Coduxar",
-    tech: ["Next.js", "Node.js", "MySQL", "AI"],
-    url: "https://coduxar.com",
-    descIndex: 10,
-    long: {
-      en: "Coduxar is our own product: a web app that takes the paperwork off small companies' and freelancers' desks. Everything that normally lives in spreadsheets, emails and folders moves into one place: clients with data pulled from the official business registry, time tracking and projects, a task board, invoices in four templates with a QR payment code, and quotes, taxes and the simplified bookkeeping ledger used by Serbian sole traders.\n\nAI assistants do the busywork instead of the user: they read an old invoice or a bank statement, turn a client's email into a quote draft, and write a polite reminder to a client who's late on a payment. Every morning an email arrives with the deadlines coming due, so nothing slips through.\n\nThe app adapts to the business. An IT agency, a lawyer, a bookkeeper and a consultant each get their own modules and their own terminology — a lawyer gets a \"case\", not a \"project\". Several people from the same company work together in a shared workspace, with access data stored encrypted.\n\nFor the app we also built a presentation site, coduxar.com, designed as a directory: every feature has its own tab with a letter and an animated illustration, and the site links straight through to requesting access to the app.",
-      sr: "Coduxar je naš proizvod: web aplikacija koja sitnim firmama i preduzetnicima skida papirologiju sa vrata. Sve što inače stoji u tabelama, mejlovima i fasciklama prebačeno je na jedno mesto: klijenti sa podacima iz APR-a, evidencija sati i projekti, tabla zadataka, fakture u četiri šablona sa QR kodom za plaćanje, i ponude, porezi i KPO knjiga.\n\nAI pomoćnici popunjavaju posao umesto korisnika: pročitaju staru fakturu ili izvod iz banke, od mejla klijenta napravi nacrt ponude, i napišu ljubazan podsetnik klijentu koji kasni sa uplatom. Svakog jutra stiže mejl sa rokovima koji dospevaju, pa nijedan rok ne promakne.\n\nAplikacija se prilagođava delatnosti. IT agencija, advokat, knjigovođa i konsultant dobijaju svoje module i svoje izraze — za advokata je to „predmet\", a ne „projekat\". Više korisnika iste firme radi u zajedničkom radnom prostoru, a pristupni podaci se čuvaju šifrovano.\n\nZa aplikaciju smo uradili i prezentacioni sajt coduxar.com, osmišljen kao adresar. Svaka funkcija ima svoj jezičak sa slovom i animiranu ilustraciju, a sa sajta se direktno traži pristup aplikaciji.",
-    },
-    industry: { en: "SaaS Product", sr: "SaaS proizvod" },
-    role: { en: "Product strategy, UX/UI design, development, AI integration", sr: "Strategija proizvoda, UX/UI dizajn, razvoj, AI integracije" },
-    year: "2026",
-  },
-  {
     slug: "anura-engineering",
     img: "/anuraengineering.jpg",
     title: "Anura Engineering",
@@ -53,6 +38,21 @@ export const projects = [
     year: "2024",
   },
   {
+    slug: "codux-legal",
+    img: "/coduxlegal.jpg",
+    title: "Codux Legal",
+    tech: ["Next.js", "Tailwind", "SEO"],
+    url: "https://coduxlegal.com",
+    descIndex: 11,
+    long: {
+      en: "Codux Legal provides outsourced legal support for companies in Serbia that don't have their own legal team. The site needed to build trust at a glance and answer three questions fast: what exactly a client gets, how the collaboration works, and how to get in touch.\n\nWe built it as one clear story: four areas of law, each with concrete services; a four-step process from spotting the risk to confidentiality; two collaboration models, monthly retainer or per-project engagement; and an FAQ plus a contact form that asks straight away for the area of law and the preferred model.\n\nThe look matches the seriousness of the profession: dark tones, a classic serif heading with a gold accent, a background photo of office buildings, and numbers that make the point immediately — 3 areas of law, 2 collaboration models, 1 business day to a reply. An industries strip shows who the service is for: IT companies, startups, agencies, manufacturers and entrepreneurs.\n\nThe site is fully responsive, each area of law has its own detail page, and a blog covers legal topics in depth.",
+      sr: "Codux Legal pruža eksternu pravnu podršku kompanijama u Srbiji koje nemaju svoj pravni tim. Sajt je trebalo da na prvi pogled uliva poverenje i da posetiocu brzo odgovori na tri pitanja: šta tačno dobija, kako saradnja izgleda i kako da se javi.\n\nZato smo ga složili kao jednu jasnu priču: četiri oblasti prava, svaka sa konkretnim uslugama; pristup u četiri koraka, od uočavanja rizika do poverljivosti; dva modela saradnje, mesečna podrška ili angažovanje po projektu; i česta pitanja sa kontakt formom koja odmah pita za oblast prava i model saradnje.\n\nIzgled prati ozbiljnost struke: tamni tonovi, klasičan serifni naslov sa zlatnim akcentom, fotografija poslovnih zgrada u pozadini i brojke koje odmah govore bitno — 3 oblasti prava, 2 modela saradnje, 1 radni dan do odgovora. Traka sa delatnostima pokazuje kome je usluga namenjena: IT firmama, startapima, agencijama, proizvodnim kompanijama i preduzetnicima.\n\nSajt je potpuno prilagođen telefonu, svaka oblast prava ima svoju stranicu sa detaljima, a tu je i blog za stručne tekstove.",
+    },
+    industry: { en: "Legal Services", sr: "Pravne usluge" },
+    role: { en: "Content strategy, UX/UI design, development, SEO", sr: "Koncept i struktura sadržaja, UX/UI dizajn, razvoj, SEO" },
+    year: "2026",
+  },
+  {
     slug: "zelar-works",
     img: "/zelarworks.jpg",
     title: "Zelar Works",
@@ -66,6 +66,21 @@ export const projects = [
     industry: { en: "Creative Studio", sr: "Kreativni studio" },
     role: { en: "Design, Development, Animation", sr: "Dizajn, Razvoj, Animacija" },
     year: "2024",
+  },
+  {
+    slug: "coduxar",
+    img: "/coduxar.jpg",
+    title: "Coduxar",
+    tech: ["Next.js", "Node.js", "MySQL", "AI"],
+    url: "https://coduxar.com",
+    descIndex: 10,
+    long: {
+      en: "Coduxar is our own product: a web app that takes the paperwork off small companies' and freelancers' desks. Everything that normally lives in spreadsheets, emails and folders moves into one place: clients with data pulled from the official business registry, time tracking and projects, a task board, invoices in four templates with a QR payment code, and quotes, taxes and the simplified bookkeeping ledger used by Serbian sole traders.\n\nAI assistants do the busywork instead of the user: they read an old invoice or a bank statement, turn a client's email into a quote draft, and write a polite reminder to a client who's late on a payment. Every morning an email arrives with the deadlines coming due, so nothing slips through.\n\nThe app adapts to the business. An IT agency, a lawyer, a bookkeeper and a consultant each get their own modules and their own terminology — a lawyer gets a \"case\", not a \"project\". Several people from the same company work together in a shared workspace, with access data stored encrypted.\n\nFor the app we also built a presentation site, coduxar.com, designed as a directory: every feature has its own tab with a letter and an animated illustration, and the site links straight through to requesting access to the app.",
+      sr: "Coduxar je naš proizvod: web aplikacija koja sitnim firmama i preduzetnicima skida papirologiju sa vrata. Sve što inače stoji u tabelama, mejlovima i fasciklama prebačeno je na jedno mesto: klijenti sa podacima iz APR-a, evidencija sati i projekti, tabla zadataka, fakture u četiri šablona sa QR kodom za plaćanje, i ponude, porezi i KPO knjiga.\n\nAI pomoćnici popunjavaju posao umesto korisnika: pročitaju staru fakturu ili izvod iz banke, od mejla klijenta napravi nacrt ponude, i napišu ljubazan podsetnik klijentu koji kasni sa uplatom. Svakog jutra stiže mejl sa rokovima koji dospevaju, pa nijedan rok ne promakne.\n\nAplikacija se prilagođava delatnosti. IT agencija, advokat, knjigovođa i konsultant dobijaju svoje module i svoje izraze — za advokata je to „predmet\", a ne „projekat\". Više korisnika iste firme radi u zajedničkom radnom prostoru, a pristupni podaci se čuvaju šifrovano.\n\nZa aplikaciju smo uradili i prezentacioni sajt coduxar.com, osmišljen kao adresar. Svaka funkcija ima svoj jezičak sa slovom i animiranu ilustraciju, a sa sajta se direktno traži pristup aplikaciji.",
+    },
+    industry: { en: "SaaS Product", sr: "SaaS proizvod" },
+    role: { en: "Product strategy, UX/UI design, development, AI integration", sr: "Strategija proizvoda, UX/UI dizajn, razvoj, AI integracije" },
+    year: "2026",
   },
   {
     slug: "mailuxo",

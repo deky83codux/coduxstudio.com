@@ -41,7 +41,7 @@ export const projects = [
     slug: "codux-legal",
     img: "/coduxlegal.jpg",
     title: "Codux Legal",
-    tech: ["Next.js", "Tailwind", "SEO"],
+    tech: ["WordPress", "UX", "SEO"],
     url: "https://coduxlegal.com",
     descIndex: 11,
     long: {

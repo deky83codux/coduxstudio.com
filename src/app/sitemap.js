@@ -2,7 +2,7 @@ import { SITE_URL } from "@/theme";
 import { projects } from "@/data/projects";
 import { STATIC_PATHS } from "@/lib/seo";
 import { localize } from "@/lib/i18n";
-import { getPosts, availableLanguages } from "@/lib/blog";
+import { getPostGroups } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
@@ -11,12 +11,15 @@ const abs = (p) => (p === "/" ? SITE_URL : `${SITE_URL}${p}`);
 export default function sitemap() {
   const paths = [...STATIC_PATHS, ...projects.map((p) => `/portfolio/${p.slug}`)];
   const now = new Date();
-  const posts = [...new Set([...getPosts("en"), ...getPosts("sr")].map((p) => p.slug))].flatMap((slug) => {
-    const langs = availableLanguages(slug);
-    const path = `/blog/${slug}`;
-    const languages = Object.fromEntries(langs.map((l) => [l, abs(localize(path, l))]));
+  // Grouped by post id, not slug — en/sr can each have their own URL.
+  const posts = getPostGroups().flatMap(({ en, sr }) => {
+    const byLang = { en, sr };
+    const langs = Object.keys(byLang).filter((l) => byLang[l]);
+    const languages = {};
+    if (en) languages.en = abs(`/blog/${en.slug}`);
+    if (sr) languages.sr = abs(localize(`/blog/${sr.slug}`, "sr"));
     return langs.map((l) => {
-      const post = getPosts(l).find((p) => p.slug === slug);
+      const post = byLang[l];
       return {
         url: languages[l],
         lastModified: new Date(post.updated || post.date),

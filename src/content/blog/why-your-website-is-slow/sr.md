@@ -1,4 +1,5 @@
 ---
+slug: zasto-je-sajt-spor
 title: "Zašto je vaš sajt spor i koliko vas to košta"
 description: "Core Web Vitals jednostavnim jezikom: šta usporava sajt, kako brzina utiče na Google i upite, i koje popravke donose najveću razliku."
 date: 2026-10-14

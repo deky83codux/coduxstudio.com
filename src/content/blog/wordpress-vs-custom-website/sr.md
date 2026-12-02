@@ -1,4 +1,5 @@
 ---
+slug: wordpress-ili-sajt-po-meri
 title: "WordPress ili sajt po meri: kako da izaberete"
 description: "WordPress ili sajt pravljen od nule? Praktično poređenje cene, brzine, fleksibilnosti i održavanja — i jednostavan način da odlučite šta odgovara vašem biznisu."
 date: 2026-10-14

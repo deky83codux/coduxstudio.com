@@ -47,14 +47,18 @@ function render(md, lang) {
   return { html: marked.parse(md), toc };
 }
 
-function readFile(slug, lang) {
-  const file = path.join(DIR, slug, `${lang}.md`);
+// `id` is the folder name — the stable identifier pairing en.md/sr.md.
+// `slug` is the public URL segment: an explicit per-language `slug:` in the
+// front matter (so a Serbian post gets a Serbian URL), falling back to `id`.
+function readFile(id, lang) {
+  const file = path.join(DIR, id, `${lang}.md`);
   if (!fs.existsSync(file)) return null;
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
   if (data.draft) return null;
   const words = content.split(/\s+/).filter(Boolean).length;
   return {
-    slug,
+    id,
+    slug: data.slug || id,
     lang,
     title: data.title,
     description: data.description,
@@ -71,31 +75,46 @@ function readFile(slug, lang) {
   };
 }
 
-const slugs = () =>
+const ids = () =>
   fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((d) => fs.statSync(path.join(DIR, d)).isDirectory()) : [];
 
 /** Post summaries for one language, newest first (no body). */
 export function getPosts(lang) {
-  return slugs()
-    .map((s) => readFile(s, lang))
+  return ids()
+    .map((id) => readFile(id, lang))
     .filter(Boolean)
     .map(({ content, ...meta }) => meta)
     .sort((a, b) => (a.date === b.date ? a.slug.localeCompare(b.slug) : a.date < b.date ? 1 : -1));
 }
 
-/** Full post with rendered HTML + table of contents. */
+/** Full post with rendered HTML + table of contents, looked up by its public slug. */
 export function getPost(slug, lang) {
-  const post = readFile(slug, lang);
-  if (!post) return null;
+  const id = ids().find((candidate) => readFile(candidate, lang)?.slug === slug);
+  if (!id) return null;
+  const post = readFile(id, lang);
   const { html, toc } = render(post.content, lang);
   const { content, ...meta } = post;
-  return { ...meta, html, toc, languages: availableLanguages(slug) };
+  const other = readFile(id, lang === "sr" ? "en" : "sr");
+  return { ...meta, html, toc, languages: availableLanguages(id), altSlug: other?.slug || null };
 }
 
-export function availableLanguages(slug) {
-  return ["en", "sr"].filter((l) => fs.existsSync(path.join(DIR, slug, `${l}.md`)) && readFile(slug, l));
+export function availableLanguages(id) {
+  return ["en", "sr"].filter((l) => fs.existsSync(path.join(DIR, id, `${l}.md`)) && readFile(id, l));
 }
 
 export function getSlugs(lang) {
   return getPosts(lang).map((p) => p.slug);
+}
+
+/** One entry per post id, with each language's own slug + meta — for the sitemap. */
+export function getPostGroups() {
+  return ids()
+    .map((id) => {
+      const en = readFile(id, "en");
+      const sr = readFile(id, "sr");
+      if (!en && !sr) return null;
+      const strip = ({ content, ...meta }) => meta;
+      return { id, en: en ? strip(en) : null, sr: sr ? strip(sr) : null };
+    })
+    .filter(Boolean);
 }

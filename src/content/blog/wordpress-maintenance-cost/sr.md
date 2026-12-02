@@ -1,4 +1,5 @@
 ---
+slug: odrzavanje-wordpress-sajta
 title: "Koliko košta održavanje WordPress sajta"
 description: "Realni raspon cena za održavanje WordPress sajta u 2026: hosting, domen, ažuriranja, bekap i bezbednost — i kako da procenite svoj budžet."
 date: 2026-11-28

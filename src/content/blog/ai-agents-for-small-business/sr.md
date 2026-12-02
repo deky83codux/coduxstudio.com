@@ -1,4 +1,5 @@
 ---
+slug: ai-agenti-za-mali-biznis
 title: "Šta AI agent zaista može da uradi za mali biznis"
 description: "AI agenti bez preterivanja: šta su, pet poslova koje dobro rade u maloj firmi, gde greše i kako da počnete bezbedno i bez bacanja novca."
 date: 2026-10-14

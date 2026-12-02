@@ -15,6 +15,13 @@ RewriteRule ^ https://coduxstudio.com%{REQUEST_URI} [R=301,L]
 # Retired portfolio items -> portfolio overview (keeps indexed links from 404-ing)
 RewriteRule ^(sr/)?portfolio/alfa-higijena/?$ /$1portfolio [R=301,L]
 
+# SR blog posts moved from their English slug to a Serbian one
+RewriteRule ^sr/blog/ai-agents-for-small-business/?$ /sr/blog/ai-agenti-za-mali-biznis [R=301,L]
+RewriteRule ^sr/blog/seo-basics-small-business/?$ /sr/blog/seo-za-male-biznise [R=301,L]
+RewriteRule ^sr/blog/why-your-website-is-slow/?$ /sr/blog/zasto-je-sajt-spor [R=301,L]
+RewriteRule ^sr/blog/wordpress-maintenance-cost/?$ /sr/blog/odrzavanje-wordpress-sajta [R=301,L]
+RewriteRule ^sr/blog/wordpress-vs-custom-website/?$ /sr/blog/wordpress-ili-sajt-po-meri [R=301,L]
+
 # Remove trailing slash (except root) to keep URLs consistent with canonical tags
 RewriteCond %{REQUEST_URI} ^/(.+)/$
 RewriteRule ^ /%1 [R=301,L]

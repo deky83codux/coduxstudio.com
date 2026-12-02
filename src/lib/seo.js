@@ -113,10 +113,14 @@ function clip(text, n = 155) {
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:—–-]\s*$/, "")}…`;
 }
 
-export function buildMetadata({ lang, path, title, description, image, type = "website", languages = ["en", "sr"], article }) {
+export function buildMetadata({ lang, path, altPath, title, description, image, type = "website", languages = ["en", "sr"], article }) {
   const url = abs(localize(path, lang));
   const og = image || OG_DEFAULT;
   const img = og.url.startsWith("http") ? og.url : `${SITE_URL}${og.url}`;
+  // Usually the same path in both languages; pass `altPath` when the other
+  // language has its own slug (blog posts with a translated URL).
+  const enPath = lang === "en" ? path : altPath || path;
+  const srPath = lang === "sr" ? path : altPath || path;
   return {
     metadataBase: new URL(SITE_URL),
     title: { absolute: title },
@@ -126,7 +130,7 @@ export function buildMetadata({ lang, path, title, description, image, type = "w
       // only languages the page actually exists in
       languages:
         languages.length > 1
-          ? { en: abs(path), sr: abs(localize(path, "sr")), "x-default": abs(path) }
+          ? { en: abs(enPath), sr: abs(localize(srPath, "sr")), "x-default": abs(enPath) }
           : {},
     },
     openGraph: {
@@ -175,6 +179,7 @@ export function postMetadata(post) {
   return buildMetadata({
     lang: post.lang,
     path: `/blog/${post.slug}`,
+    altPath: post.altSlug ? `/blog/${post.altSlug}` : undefined,
     title: `${post.title} — Codux Studio`,
     description: post.description,
     type: "article",

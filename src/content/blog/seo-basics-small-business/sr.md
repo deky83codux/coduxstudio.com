@@ -1,4 +1,5 @@
 ---
+slug: seo-za-male-biznise
 title: "SEO za male biznise: odakle da krenete"
 description: "Praktičan vodič za male firme: Google profil, ključne reči, brzina sajta i sadržaj koji stvarno dovodi klijente, bez žargona i velikog budžeta."
 date: 2026-11-29

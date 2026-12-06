@@ -1,6 +1,6 @@
 /* Global styles (ported 1:1 from GlobalStyles.jsx) */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body { background: #0a0a0f; color: #e8e8f0; font-family: 'Outfit', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 ::selection { background: #6c5ce7; color: #ffffff; }
 ::-webkit-scrollbar { width: 8px; }

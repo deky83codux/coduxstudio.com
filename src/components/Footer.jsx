@@ -1,6 +1,7 @@
 "use client";
 import { Link } from "@/lib/router";
 import { translations } from "../translations";
+import { openCookieSettings } from "./CookieConsent";
 
 function Arrow({ size = 16 }) {
   return (
@@ -62,6 +63,11 @@ export function Footer({ t }) {
               </li>
               <li>
                 <Link to="/cookie-policy">{f.cookiePolicy}</Link>
+              </li>
+              <li>
+                <button type="button" className="ft-col-btn" onClick={openCookieSettings}>
+                  {f.cookieSettings}
+                </button>
               </li>
               <li>
                 <Link to="/terms">{f.terms}</Link>

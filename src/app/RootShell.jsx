@@ -1,4 +1,4 @@
-import Script from "next/script";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 // Outfit is self-hosted (same origin, cached, no render-blocking 3rd-party CSS)
 import "@fontsource/outfit/latin-300.css";
 import "@fontsource/outfit/latin-ext-300.css";
@@ -13,8 +13,6 @@ import "@fontsource/outfit/latin-ext-700.css";
 
 import { AppProvider } from "@/context/AppContext";
 import { Layout } from "@/components/Layout";
-
-const GA_ID = "G-2GLTLJCLBB";
 
 // Shared <html> for both root layouts: "/" (en) and "/sr" (sr). Separate root
 // layouts let every page ship with the correct <html lang> in its static HTML.
@@ -33,10 +31,7 @@ export function RootShell({ lang, notFound = false, children }) {
         <AppProvider lang={lang}>
           <Layout notFound={notFound}>{children}</Layout>
         </AppProvider>
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
-        </Script>
+        <GoogleAnalytics />
       </body>
     </html>
   );

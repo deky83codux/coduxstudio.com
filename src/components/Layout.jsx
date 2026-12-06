@@ -4,6 +4,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { QuoteModal } from "./QuoteModal";
 import { BackToTop } from "./BackToTop";
+import { CookieConsent } from "./CookieConsent";
 import { CTA } from "./CTA";
 import { SaturnDecor } from "./SaturnDecor";
 import { useApp } from "../context/AppContext";
@@ -93,6 +94,7 @@ export function Layout({ children, notFound = false }) {
       <Footer t={t} />
       <QuoteModal t={t} open={quoteOpen} preset={quotePreset} onClose={closeQuote} />
       <BackToTop />
+      <CookieConsent t={t} />
     </>
   );
 }
